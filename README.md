@@ -52,6 +52,10 @@ Version en ligne du modèle Excel « Skill Matrix » : chaque compétence doit a
 
 Comme pour le poker planning, le VPN de l'entreprise (proxy Zscaler) bloque GitHub Pages et Firebase : ouvrir la matrice hors VPN, ou depuis un téléphone.
 
+## Tuto vidéo
+
+Un tuto de 1 min 25 (bouton « Tuto vidéo » en haut à droite, sur toutes les pages) montre l'outil sur l'équipe de démo : se noter, référent et back-up, couverture, absence simulée, radars, équipe et plan de formation. Fichiers : `site/video/tuto.mp4`, aperçu `.jpg`, sous-titres `.vtt` ; composant `site/js/tuto-video.js` (rien n'est chargé avant le clic).
+
 ## Architecture
 
 Site statique (HTML/CSS/JavaScript, sans build) publié sur GitHub Pages ; les données sont dans Firebase Realtime Database (connexion anonyme, Google pour l'administration), dans la branche `skillMatrix` du projet Firebase propre à la matrice (`matrice-competences-vleroy`).
