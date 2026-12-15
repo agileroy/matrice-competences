@@ -54,7 +54,7 @@ Comme pour le poker planning, le VPN de l'entreprise (proxy Zscaler) bloque GitH
 
 ## Tuto vidéo
 
-Un tuto de 1 min 25 (bouton « Tuto vidéo » en haut à droite, sur toutes les pages) montre l'outil sur l'équipe de démo : se noter, référent et back-up, couverture, absence simulée, radars, équipe et plan de formation. Fichiers : `site/video/tuto.mp4`, aperçu `.jpg`, sous-titres `.vtt` ; composant `site/js/tuto-video.js` (rien n'est chargé avant le clic).
+Un tuto de 1 min 25 montre l'outil sur l'équipe de démo : se noter, référent et back-up, couverture, absence simulée, radars, équipe et plan de formation. Fichiers : `site/video/tuto.mp4`, aperçu `.jpg`, sous-titres `.vtt` ; sur l'accueil, la vidéo est intégrée directement dans le bandeau (lecteur à droite du texte, 560 px au plus) ; sur les pages d'équipe, le bouton « Tuto vidéo » en haut à droite l'ouvre dans une fenêtre (composant `site/js/tuto-video.js`, rien n'est chargé avant le clic).
 
 ## Architecture
 

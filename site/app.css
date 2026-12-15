@@ -451,6 +451,71 @@ td.me-col { background: var(--actual-soft); }
 .demo-text .join-actions { align-items: center; gap: 8px; }
 .demo-contact { font-size: 13px; margin-top: 4px; overflow-wrap: anywhere; }
 .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--target); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+/* ---------------------------------------------------------------- Accueil : bandeau avec la vidéo */
+
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 36px; align-items: center;
+  padding: clamp(22px, 4vw, 44px); border-radius: 22px; border: 1px solid var(--border);
+  background:
+    radial-gradient(520px 320px at 0% 0%, var(--target-soft), transparent 70%),
+    radial-gradient(460px 300px at 100% 100%, var(--actual-soft), transparent 70%),
+    var(--surface);
+  box-shadow: 0 24px 48px -34px rgb(23 32 51 / 0.45);
+}
+/* Quadrillage discret, comme une matrice, qui s'efface vers la droite */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 34px 34px; opacity: .45;
+  mask-image: linear-gradient(115deg, #000 0%, transparent 55%);
+}
+.hero-text { display: grid; gap: 18px; justify-items: start; }
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border);
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+.hero-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 22%, transparent); }
+.hero-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 850; letter-spacing: -0.03em; line-height: 1.05; }
+.hero-title em {
+  font-style: normal;
+  background: linear-gradient(100deg, var(--target), var(--sim) 55%, var(--actual));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-lede { font-size: 1.08rem; color: var(--muted); max-width: 46ch; }
+.hero-lede strong { color: var(--text); }
+.hero-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.hero-points li { display: flex; align-items: center; gap: 12px; }
+.hp-icon { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; }
+.hp-rate { background: var(--target-soft); color: var(--target); }
+.hp-sim { background: var(--sim-bg); color: var(--sim); }
+.hp-plan { background: var(--ok-bg); color: var(--ok); }
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 4px; }
+.hero-cta .muted { font-size: 13px; max-width: 30ch; }
+.button-big { padding: 12px 20px; font-size: 1.02rem; border-radius: 12px; box-shadow: 0 10px 22px -14px rgb(23 32 51 / 0.8); transition: transform .15s ease, box-shadow .15s ease; }
+.button-big:hover { transform: translateY(-1px); box-shadow: 0 14px 26px -14px rgb(23 32 51 / 0.9); }
+.button-big svg { transition: transform .15s ease; }
+.button-big:hover svg { transform: translateX(3px); }
+
+.hero-video { margin: 0; display: grid; gap: 10px; justify-self: end; width: 100%; }
+.hero-video video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0e1633;
+  border-radius: 16px; border: 1px solid var(--border);
+  box-shadow: 0 30px 50px -30px rgb(23 32 51 / 0.75), 0 0 0 6px color-mix(in srgb, var(--surface) 70%, transparent);
+}
+.hero-video figcaption { display: flex; align-items: center; gap: 8px; justify-content: center; font-size: 13px; color: var(--muted); }
+.hero-play { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--target); color: #fff; padding-left: 2px; }
+
+.home-open { align-content: start; }
+.home-open .inline-form { margin-top: 4px; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .hero-video { justify-self: stretch; max-width: 640px; }
+}
+@media (prefers-reduced-motion: reduce) { .button-big, .button-big svg { transition: none; } }
+
 .home-demo { display: grid; gap: 10px; align-content: start; border-color: var(--target); background: linear-gradient(var(--target-soft), var(--target-soft)), var(--surface); }
 .home-demo .button { justify-self: start; }
 
