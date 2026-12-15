@@ -504,8 +504,6 @@ td.me-col { background: var(--actual-soft); }
   border-radius: 16px; border: 1px solid var(--border);
   box-shadow: 0 30px 50px -30px rgb(23 32 51 / 0.75), 0 0 0 6px color-mix(in srgb, var(--surface) 70%, transparent);
 }
-.hero-video figcaption { display: flex; align-items: center; gap: 8px; justify-content: center; font-size: 13px; color: var(--muted); }
-.hero-play { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--target); color: #fff; padding-left: 2px; }
 
 .home-open { align-content: start; }
 .home-open .inline-form { margin-top: 4px; }

@@ -16,7 +16,6 @@ const ICONS = {
   sim: SVG('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.8-5.2 5.5-5.2 1.3 0 2.5.4 3.4 1.2"/><path d="M16 15l5 5M21 15l-5 5"/>'),
   plan: SVG('<path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/>'),
   arrow: SVG('<path d="M5 12h14M13 6l6 6-6 6"/>'),
-  play: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
 };
 
 export async function startHome(store) {
@@ -58,7 +57,6 @@ export async function startHome(store) {
             <source src="video/tuto.mp4" type="video/mp4">
             <track kind="captions" src="video/tuto.vtt" srclang="fr" label="Français">
           </video>
-          <figcaption><span class="hero-play" aria-hidden="true">${ICONS.play}</span>L'outil en 1 min 25, avec sous-titres</figcaption>
         </figure>
       </section>
       <div class="home-grid">
