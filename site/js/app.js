@@ -27,6 +27,6 @@ if (teamId === DEMO_TEAM_ID) {
     })
     .catch((error) => {
       console.error(error);
-      showFatal('Impossible de charger le service temps réel. Vérifiez votre connexion, puis rechargez la page.');
+      showFatal('Service temps réel injoignable : vérifiez votre réseau (le VPN de l\'entreprise peut le bloquer) ou ouvrez l\'outil depuis votre téléphone, puis rechargez la page.');
     });
 }
