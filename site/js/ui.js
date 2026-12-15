@@ -95,7 +95,7 @@ function radarSvg(results, role) {
 // ---------------------------------------------------------------- Application
 
 /** `demo` : équipe de démonstration, enregistrée dans ce navigateur seulement (demo-store.js). */
-export async function startTeam(store, teamId, { demo = false } = {}) {
+export async function startTeam(store, teamId, { demo = false, trial = false } = {}) {
   const ME_KEY = `matrice-competences.me.${teamId}`;
   const data = store.teamData(teamId);
   let team = null;
@@ -314,12 +314,14 @@ export async function startTeam(store, teamId, { demo = false } = {}) {
   function demoCard() {
     return `<section class="card demo-card" aria-labelledby="demo-title">
         <div class="demo-text">
-          <span class="badge">Démo</span>
-          <h2 id="demo-title">Équipe fictive, à vous de jouer</h2>
-          <p class="muted">Notez, ajoutez, simulez une absence : vos essais restent dans ce navigateur, personne d'autre ne les voit.</p>
+          <span class="badge">${trial ? 'Essai' : 'Démo'}</span>
+          <h2 id="demo-title">${trial ? 'Votre équipe d’essai' : 'Équipe fictive, à vous de jouer'}</h2>
+          <p class="muted">${trial
+            ? 'Ajoutez vos personnes et vos compétences, puis notez : tout reste dans ce navigateur, personne d’autre ne le voit. Le bouton « Modèle Excel » exporte votre équipe, pour que l’administrateur la crée en vrai.'
+            : 'Notez, ajoutez, simulez une absence : vos essais restent dans ce navigateur, personne d’autre ne les voit.'}</p>
           <div class="join-actions">
             <a class="button button-primary button-small" href="${esc(teamRequestMailto())}">Demander mon équipe</a>
-            ${confirmButton(confirm, 'demo-reset', { action: 'demo-reset', title: 'Revenir à l\'équipe fictive de départ', confirmLabel: 'Effacer mes essais ?', label: 'Recommencer la démo', className: 'button button-small' })}
+            ${confirmButton(confirm, 'demo-reset', trial ? { action: 'demo-reset', title: 'Vider l\'équipe d\'essai', confirmLabel: 'Tout effacer ?', label: 'Vider l\'équipe d\'essai', className: 'button button-small' } : { action: 'demo-reset', title: 'Revenir à l\'équipe fictive de départ', confirmLabel: 'Effacer mes essais ?', label: 'Recommencer la démo', className: 'button button-small' })}
           </div>
           <p class="muted demo-contact">La demande part par e-mail à ${esc(contactEmail())}. <button type="button" class="link-button" data-action="copy-contact">Copier l'adresse</button></p>
         </div>
@@ -412,7 +414,7 @@ export async function startTeam(store, teamId, { demo = false } = {}) {
         <div class="legend">${LEVELS.map((label, i) => `<span>${circle(i, { size: 18 })}${esc(label)}</span>`).join('')}<span>${levelCell(2, { stalled: true, small: true })}Ne souhaite pas progresser</span></div>
         <label class="toggle"><input type="checkbox" id="free-edit" data-action="free-edit" ${freeEdit ? 'checked' : ''}> Saisie libre (facilitateur)</label>
       </div>
-      ${!members.length ? '<div class="notice">Ajoutez votre nom en haut à droite, puis partagez le lien : chacun s\'ajoute et note sa colonne.</div>'
+      ${!members.length ? (trial ? '<div class="notice">Ajoutez les personnes de votre équipe avec « Ou ajouter mon nom », ou dans l\'onglet Équipe, puis notez avec la saisie libre.</div>' : '<div class="notice">Ajoutez votre nom en haut à droite, puis partagez le lien : chacun s\'ajoute et note sa colonne.</div>')
         : !meValid && !freeEdit ? '<div class="notice">Choisissez votre nom en haut à droite pour noter vos compétences : votre colonne s\'affiche alors en orange.</div>' : ''}
       ${!skills.length ? '<div class="empty-state"><h3>Aucune compétence pour l\'instant</h3><p class="muted">Ajoutez la première compétence ci-dessous, avec le niveau visé pour le référent et pour le back-up.</p></div>' : ''}
       <div class="table-scroll">
@@ -793,7 +795,7 @@ export async function startTeam(store, teamId, { demo = false } = {}) {
       writeStored(ME_KEY, null);
       absent.clear();
       editing = null;
-      report(store.resetDemo(), 'La démo est revenue à l\'équipe fictive de départ.');
+      report(store.resetDemo(), trial ? 'L\'équipe d\'essai est vide.' : 'La démo est revenue à l\'équipe fictive de départ.');
     } else if (action === 'copy-contact') {
       navigator.clipboard.writeText(contactEmail()).then(() => toast('Adresse copiée.'), () => toast(`Copie impossible : l'adresse est ${contactEmail()}.`));
     }

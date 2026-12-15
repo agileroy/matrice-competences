@@ -3,14 +3,15 @@
 import { firebaseConfig } from './firebase-config.js?v=__VERSION__';
 import { showFatal } from './shared.js?v=__VERSION__';
 import { TEAM_PARAM, isTeamId, MESSAGES } from './matrix-core.js?v=__VERSION__';
-import { DEMO_TEAM_ID } from './demo-core.js?v=__VERSION__';
+import { DEMO_TEAM_ID, TRIAL_TEAM_ID } from './demo-core.js?v=__VERSION__';
 
 const param = new URLSearchParams(location.search).get(TEAM_PARAM);
 const teamId = param?.trim().toLowerCase() ?? null;
 
-if (teamId === DEMO_TEAM_ID) {
+if (teamId === DEMO_TEAM_ID || teamId === TRIAL_TEAM_ID) {
+  const trial = teamId === TRIAL_TEAM_ID;
   Promise.all([import('./demo-store.js?v=__VERSION__'), import('./ui.js?v=__VERSION__')])
-    .then(([{ createDemoStore }, page]) => page.startTeam(createDemoStore(), DEMO_TEAM_ID, { demo: true }))
+    .then(([{ createDemoStore }, page]) => page.startTeam(createDemoStore({ trial }), teamId, { demo: true, trial }))
     .catch((error) => {
       console.error(error);
       showFatal('Impossible de charger la démo. Rechargez la page.');

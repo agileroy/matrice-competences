@@ -8,7 +8,7 @@ import {
   $, esc, showScreen, showFatal, toast, loadRecentTeams, saveRecentTeams,
   formatDate, watchConnection, siteBaseUrl,
 } from './shared.js?v=__VERSION__';
-import { DEMO_TEAM_ID, teamRequestMailto } from './demo-core.js?v=__VERSION__';
+import { DEMO_TEAM_ID, TRIAL_TEAM_ID, teamRequestMailto } from './demo-core.js?v=__VERSION__';
 
 const SVG = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const ICONS = {
@@ -49,7 +49,8 @@ export async function startHome(store) {
           </ul>
           <div class="hero-cta">
             <a class="button button-primary button-big" href="${esc(teamUrl(siteBaseUrl(), DEMO_TEAM_ID))}">Essayer la démo ${ICONS.arrow}</a>
-            <span class="muted">Équipe fictive déjà remplie, sans compte. Vos essais restent dans votre navigateur.</span>
+            <a class="button button-big" href="${esc(teamUrl(siteBaseUrl(), TRIAL_TEAM_ID))}">Essayer avec mon équipe</a>
+            <span class="muted">La démo est déjà remplie ; l'essai part d'une équipe vide, à vos noms. Sans compte : tout reste dans votre navigateur.</span>
           </div>
         </div>
         <figure class="hero-video">
