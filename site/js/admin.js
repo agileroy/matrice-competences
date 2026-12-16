@@ -200,8 +200,12 @@ export async function startAdmin(store) {
       try {
         await store.signInWithGoogle();
       } catch (error) {
-        console.error('Connexion Google refusée :', error?.code ?? error);
-        toast('Connexion Google impossible. Vérifiez que le fournisseur Google est activé dans Firebase Authentication.');
+        if (error?.message === 'popup-blocked') {
+          toast('La fenêtre de connexion Google a été bloquée : autorisez les fenêtres pop-up pour ce site, puis réessayez.');
+        } else {
+          console.error('Connexion Google refusée :', error?.code ?? error);
+          toast('Connexion Google impossible. Vérifiez que le fournisseur Google est activé dans Firebase Authentication.');
+        }
       }
     } else if (action === 'sign-out') {
       await store.signOutAdmin();
