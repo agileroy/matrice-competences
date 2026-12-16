@@ -3,7 +3,7 @@
 
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
 import {
-  getAuth, signInAnonymously, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut,
+  getAuth, signInAnonymously, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut,
 } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
 import {
   getDatabase, ref, onValue, get, push, set, update, remove, serverTimestamp,
@@ -28,7 +28,6 @@ export function createMatrixStore(firebaseConfig) {
 
   /** Connexion : reprend la session du navigateur (anonyme ou Google), sinon connexion anonyme. */
   function start() {
-    getRedirectResult(auth).catch(() => {}); // retour d'une connexion Google par redirection
     return new Promise((resolve, reject) => {
       const stop = onAuthStateChanged(auth, (user) => {
         if (user) {
@@ -114,7 +113,12 @@ export function createMatrixStore(firebaseConfig) {
     });
   }
 
-  /** Connexion Google : fenêtre, ou redirection si la fenêtre est bloquée. */
+  /**
+   * Connexion Google dans une fenêtre pop-up. Pas de repli par redirection : le site (github.io)
+   * et le domaine de connexion de Firebase (firebaseapp.com) diffèrent, et les navigateurs actuels
+   * perdent alors le résultat de la redirection sans erreur (retour en anonyme). Lève une erreur
+   * `popup-blocked` si la fenêtre est bloquée ; renvoie false si la personne la ferme.
+   */
   async function signInWithGoogle() {
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
@@ -123,8 +127,7 @@ export function createMatrixStore(firebaseConfig) {
       return true;
     } catch (error) {
       if (error?.code === 'auth/popup-blocked' || error?.code === 'auth/operation-not-supported-in-this-environment') {
-        await signInWithRedirect(auth, provider);
-        return true;
+        throw new Error('popup-blocked');
       }
       if (error?.code === 'auth/popup-closed-by-user' || error?.code === 'auth/cancelled-popup-request') return false;
       throw error;
